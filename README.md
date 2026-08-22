@@ -2,7 +2,7 @@
 
 Fine-tune **Qwen2.5-1.5B-Instruct** with **QLoRA** (NF4 + LoRA adapters) so messy support mail becomes strict JSON. Built to run on an **RTX 3050 Ti 4GB** — the GPU constraint is the point.
 
-This is not “I ran someone else’s notebook.” The training loop is in `src/train_qlora.py`. Eval is frozen **before** training.
+The training loop is in `src/train_qlora.py`. Eval is frozen before training. The numbers below are from a Colab T4 run of this repo, not from training on the 4GB laptop.
 
 ## What you should be able to explain after this
 
@@ -32,13 +32,9 @@ What this actually says:
 
 Caveat: the data is **synthetic paraphrases** of a small template bank. 98% is “the adapter learned this task,” not “this is production ticket routing.” Next: real tickets and a split that holds out whole templates.
 
-## VRAM math (screenshot this)
+## VRAM (estimates, not nvidia-smi)
 
-```powershell
-python src/vram_math.py
-```
-
-On 4GB: full FT of 1.5B does not fit. LoRA on fp16 1.5B is already at the ceiling. QLoRA is how training happens at all. 7B/8B QLoRA → use `notebooks/colab_qlora.ipynb`.
+`python src/vram_math.py` prints a back-of-envelope table. Full fine-tune of 1.5B is tens of GB; QLoRA is how 4GB (or a free T4) can train at all. 7B/8B QLoRA: `notebooks/colab_qlora.ipynb`.
 
 ## Setup (Windows)
 
@@ -65,17 +61,13 @@ python src/eval.py
 python src/infer.py --email "YOU CHARGED ME TWICE. 240 yesterday and 240 today. I want a human."
 ```
 
-First train downloads the 1.5B model (a few GB). Adapter writes to `outputs/qlora-adapter` (small; safe to commit if you want reviewers to skip training).
+First train downloads the 1.5B model (a few GB). Adapters write to `outputs/` and are gitignored; retrain or keep them locally.
 
 Smoke test (2 minutes, not a real run):
 
 ```powershell
 python src/train_qlora.py --max-steps 8 --out outputs/smoke
 ```
-
-## LinkedIn
-
-Use `LINKEDIN.md` after eval. Post the metrics table + `nvidia-smi` during training + one `infer.py` before/after. Repo link in the first comment.
 
 ## Layout
 
