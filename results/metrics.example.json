@@ -1,0 +1,6 @@
+{
+  "base_zeroshot_4bit": {"json_valid": null, "exact_fields": null},
+  "base_fewshot_4bit": {"json_valid": null, "exact_fields": null},
+  "qlora_4bit": {"json_valid": null, "exact_fields": null},
+  "note": "Replace this file by running: python src/eval.py"
+}

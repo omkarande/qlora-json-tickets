@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "test": "data/test.jsonl",
+  "n": 50,
+  "base_zeroshot_4bit": {
+    "n": 50,
+    "json_valid": 0.96,
+    "exact_fields": 0.02,
+    "acc_category": 0.52,
+    "acc_priority": 0.18,
+    "acc_sentiment": 0.52,
+    "acc_needs_human": 0.64
+  },
+  "base_fewshot_4bit": {
+    "n": 50,
+    "json_valid": 1.0,
+    "exact_fields": 0.02,
+    "acc_category": 0.62,
+    "acc_priority": 0.34,
+    "acc_sentiment": 0.54,
+    "acc_needs_human": 0.7
+  },
+  "qlora_4bit": {
+    "n": 50,
+    "json_valid": 1.0,
+    "exact_fields": 0.98,
+    "acc_category": 1.0,
+    "acc_priority": 1.0,
+    "acc_sentiment": 0.98,
+    "acc_needs_human": 1.0
+  }
+}
